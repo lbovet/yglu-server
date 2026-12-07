@@ -9,58 +9,6 @@ from yglu.tree import NodeException
 DEFAULT_ORIGINS = ("https://yglu.io", "http://localhost:8888")
 DEFAULT_MAX_CONTENT_LENGTH = 256 * 1024
 
-LANDING_PAGE = """<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>yglu-server</title>
-  <style>
-    :root { color-scheme: dark; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #0a0a0f;
-      color: #c8c8d4;
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      text-align: center;
-      padding: 2rem;
-    }
-    h1 { font-size: 2.4rem; color: #fff; margin-bottom: 0.4rem; }
-    p { max-width: 42rem; line-height: 1.5; }
-    a { color: #00e5ff; }
-    pre {
-      background: #12121a;
-      border: 1px solid #242436;
-      border-radius: 0.4rem;
-      padding: 0.9rem 1.2rem;
-      text-align: left;
-      overflow-x: auto;
-      font-size: 0.9rem;
-    }
-    code { color: #00e5ff; }
-  </style>
-</head>
-<body>
-  <h1>Yglu &#5444 !?</h1>
-  <p>YAML glue for structural templating and processing, as a service.</p>
-  <p>
-    <a href="https://yglu.io">yglu.io</a> &middot;
-    <a href="https://github.com/lbovet/yglu">documentation</a> &middot;
-    <a href="https://github.com/lbovet/yglu-server">source</a>
-  </p>
-  <pre>POST /yglu/process
-{ "doc": "a: !? 1 + 1" }
-
-{ "doc": "a: 2" }</pre>
-</body>
-</html>
-"""
-
 
 def parse_origins(raw):
     """Parse the comma-separated CORS environment variable."""
@@ -94,11 +42,6 @@ def request_error(message):
 @app.get("/health")
 def health():
     return "ok", 200, {"Content-Type": "text/plain; charset=utf-8"}
-
-
-@app.get("/")
-def index():
-    return LANDING_PAGE, 200, {"Content-Type": "text/html; charset=utf-8"}
 
 
 @app.route('/yglu/process', methods=['POST'])

@@ -60,7 +60,8 @@ Response:
 A malformed body (not a JSON object, or a missing/non-string `doc`) answers
 `400` with the same `errors` envelope.
 
-**`GET`** `/health` answers `ok`; **`GET`** `/` serves a minimal landing page.
+**`GET`** `/health` answers `ok`. There is no landing page: only the endpoint is
+exposed.
 
 ## Configuration
 
