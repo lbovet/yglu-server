@@ -1,0 +1,8 @@
+# yglu itself (1.1.2 is the latest release on PyPI).
+yglu==1.1.2
+Flask==3.1.3
+flask-cors==6.0.5
+gunicorn==27.0.1
+# yaql (pulled in by yglu) still imports pkg_resources, removed from
+# setuptools 81+; keep a version that ships it.
+setuptools<81

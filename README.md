@@ -1,17 +1,15 @@
 # yglu-server
-Yglu ᕄ !? as a service for demo purposes.
 
-## Requirements
+[Yglu](https://yglu.io) ᕄ !? — YAML glue for structural templating and
+processing — as a service.
 
-``` 
-pip3 install yglu flask flask-cors
-```
+The server exposes Yglu's processing engine over HTTP. It is the background
+endpoint used by the [yglu.io](https://yglu.io) playground.
 
-## Run
-
-```
-FLASK_APP=server.py [CORS=<allowed-origins>] flask run
-```
+- Runtime: Python 3.12, Flask + gunicorn
+- Deploy: [dokku/github-action](https://github.com/dokku/github-action), app
+  `yglu-server` on `cloudbox`
+- Domain: <https://yglu.chee.li>
 
 ## API
 
@@ -27,7 +25,7 @@ Request:
 ```
 
 - `doc`: The YAML input. **Required**.
-- `filename`: A filename to use in the error report.
+- `filename`: A filename to use in the error report. Optional.
 
 Response:
 
@@ -52,9 +50,43 @@ Response:
                 "line": 2,
                 "column": 4
             }
-        }             
+        }
     ]
 }
 ```
 
-- `errors`: List of processing errors
+- `errors`: List of processing errors.
+
+A malformed body (not a JSON object, or a missing/non-string `doc`) answers
+`400` with the same `errors` envelope.
+
+**`GET`** `/health` answers `ok`; **`GET`** `/` serves a minimal landing page.
+
+## Configuration
+
+| Variable             | Default                                      | Meaning                          |
+| -------------------- | -------------------------------------------- | -------------------------------- |
+| `PORT`               | `3000`                                       | Port gunicorn binds to           |
+| `CORS`               | `https://yglu.io,http://localhost:8888`      | Comma-separated allowed origins  |
+| `MAX_CONTENT_LENGTH` | `262144`                                     | Request body limit, in bytes     |
+
+## Local development
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/flask --app server run --port 3000
+```
+
+Or with the production server:
+
+```bash
+.venv/bin/gunicorn --bind 0.0.0.0:3000 server:app
+```
+
+## Deployment
+
+Any push to `main` triggers the "Deploy to Dokku" workflow, which creates the
+`yglu-server` Dokku app if needed, sets the `yglu.chee.li` alias and port
+mappings, attaches the `cloudbox` network and enables Let's Encrypt. The
+`DOKKU_DEPLOY_KEY` repository secret is required.

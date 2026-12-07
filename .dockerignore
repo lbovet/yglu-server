@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.git/
+.github/
+.gitignore
+Dockerfile
+README.md
+LICENSE
+tests/
